@@ -482,20 +482,92 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public void add(E element) {
-            // TODO: Implement
-            throw new UnsupportedOperationException();
+            if (expectedModCount != modCount) {
+                    throw new ConcurrentModificationException();
+                }
+
+                BidirectionalNode<E> newNode = new BidirectionalNode<>(element);
+
+                if (count == 0) {
+                    // Inserting into an empty list
+                    head = newNode;
+                    tail = newNode;
+                } else if (nextNode == head) {
+                    // Inserting right before the head
+                    newNode.setNext(head);
+                    head.setPrevious(newNode);
+                    head = newNode;
+                } else if (nextNode == null) {
+                    // Inserting at the end (cursor is past tail)
+                    newNode.setPrevious(tail);
+                    tail.setNext(newNode);
+                    tail = newNode;
+                } else {
+                    // Inserting in the middle
+                    BidirectionalNode<E> prevNode = nextNode.getPrevious();
+                    newNode.setPrevious(prevNode);
+                    newNode.setNext(nextNode);
+                    prevNode.setNext(newNode);
+                    nextNode.setPrevious(newNode);
+                }
+
+                count++;
+                modCount++;
+                expectedModCount++;
+                nextIndex++;
+                lastReturned = null;
         }
+        
 
         @Override
         public void set(E element) {
-            // TODO: Implement
-            throw new UnsupportedOperationException();
+            if (expectedModCount != modCount) {
+            throw new ConcurrentModificationException();
+            }
+            if (lastReturned == null) {
+            throw new IllegalStateException();
+            }
+
+        lastReturned.setElement(element);
         }
 
         @Override
         public void remove() {
-            // TODO: Implement
-            throw new UnsupportedOperationException();
+            if (expectedModCount != modCount) {
+                throw new ConcurrentModificationException();
+            }
+            if (lastReturned == null) {
+                throw new IllegalStateException();
+            }
+
+            BidirectionalNode<E> prevNode = lastReturned.getPrevious();
+            BidirectionalNode<E> nextOfRemoved = lastReturned.getNext();
+
+            if (prevNode == null) {
+                head = nextOfRemoved;
+            } else {
+                prevNode.setNext(nextOfRemoved);
+            }
+
+            if (nextOfRemoved == null) {
+                tail = prevNode;
+            } else {
+                nextOfRemoved.setPrevious(prevNode);
+            }
+
+            if (lastReturned == nextNode) {
+                nextNode = nextOfRemoved;
+            } else {
+                nextIndex--;
+            }
+
+            lastReturned.setPrevious(null);
+            lastReturned.setNext(null);
+            lastReturned = null;
+
+            count--;
+            modCount++;
+            expectedModCount++;
         }
     }
 }
