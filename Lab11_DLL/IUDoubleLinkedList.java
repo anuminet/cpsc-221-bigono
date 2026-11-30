@@ -1,3 +1,4 @@
+
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -258,7 +259,6 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
         }
         //Goes through list until we get to the index
         sifter.setElement(element);
-        modCount++;
         //sets the element
     }
 
@@ -338,27 +338,25 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
     public String toString() {
 
         // Create empty string to store elements
-        String result = "[";
+        String result = "";
 
         // Helper node to traverse list
         BidirectionalNode<E> sifter = head;
 
-        // Traverse the list and append each element to the string
+        // Traverse the list and link/attach each element
         while (sifter != null) {
             result += sifter.getElement();
-            if (sifter.getNext() != null) {
-                result += ",";
-            }
             sifter = sifter.getNext();
         }
-        return result + "]";
+        return result;
     }
 
     /*=====ITERATOR METHODS=====*/
 
     @Override
     public Iterator<E> iterator() {
-        return listIterator();
+        // TODO: Implement
+        throw new UnsupportedOperationException();
     }
 
     @Override
@@ -407,9 +405,6 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public boolean hasNext() {
-            if (expectedModCount != modCount) {
-                throw new ConcurrentModificationException();
-            }
             return nextNode != null;
         }
 
@@ -439,9 +434,6 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public boolean hasPrevious() {
-            if (expectedModCount != modCount) {
-                throw new ConcurrentModificationException();
-            }
             return nextIndex > 0;
         }
 
@@ -476,112 +468,36 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public int nextIndex() {
-            if (expectedModCount != modCount) {
-                throw new ConcurrentModificationException();
-            }
-            return nextIndex;
+            // TODO: Implement
+            throw new UnsupportedOperationException();
         }
 
         @Override
         public int previousIndex() {
-            if (expectedModCount != modCount) {
+            if(expectedModCount != modCount) {
                 throw new ConcurrentModificationException();
             }
-            return nextIndex - 1;
+            return nextIndex-1;
         }
 
         /*=====ITERATOR MODIFICATION METHODS=====*/
 
         @Override
         public void add(E element) {
-            if (expectedModCount != modCount) {
-                    throw new ConcurrentModificationException();
-                }
-
-                BidirectionalNode<E> newNode = new BidirectionalNode<>(element);
-
-                if (count == 0) {
-                    // Inserting into an empty list
-                    head = newNode;
-                    tail = newNode;
-                } else if (nextNode == head) {
-                    // Inserting right before the head
-                    newNode.setNext(head);
-                    head.setPrevious(newNode);
-                    head = newNode;
-                } else if (nextNode == null) {
-                    // Inserting at the end (cursor is past tail)
-                    newNode.setPrevious(tail);
-                    tail.setNext(newNode);
-                    tail = newNode;
-                } else {
-                    // Inserting in the middle
-                    BidirectionalNode<E> prevNode = nextNode.getPrevious();
-                    newNode.setPrevious(prevNode);
-                    newNode.setNext(nextNode);
-                    prevNode.setNext(newNode);
-                    nextNode.setPrevious(newNode);
-                }
-
-                count++;
-                modCount++;
-                expectedModCount++;
-                nextIndex++;
-                lastReturned = null;
+            // TODO: Implement
+            throw new UnsupportedOperationException();
         }
-        
 
         @Override
         public void set(E element) {
-            if (expectedModCount != modCount) {
-            throw new ConcurrentModificationException();
-            }
-            if (lastReturned == null) {
-            throw new IllegalStateException();
-            }
-
-        lastReturned.setElement(element);
-            modCount++;
-            expectedModCount++;
+            // TODO: Implement
+            throw new UnsupportedOperationException();
         }
 
         @Override
         public void remove() {
-            if (expectedModCount != modCount) {
-                throw new ConcurrentModificationException();
-            }
-            if (lastReturned == null) {
-                throw new IllegalStateException();
-            }
-
-            BidirectionalNode<E> prevNode = lastReturned.getPrevious();
-            BidirectionalNode<E> nextOfRemoved = lastReturned.getNext();
-
-            if (prevNode == null) {
-                head = nextOfRemoved;
-            } else {
-                prevNode.setNext(nextOfRemoved);
-            }
-
-            if (nextOfRemoved == null) {
-                tail = prevNode;
-            } else {
-                nextOfRemoved.setPrevious(prevNode);
-            }
-
-            if (lastReturned == nextNode) {
-                nextNode = nextOfRemoved;
-            } else {
-                nextIndex--;
-            }
-
-            lastReturned.setPrevious(null);
-            lastReturned.setNext(null);
-            lastReturned = null;
-
-            count--;
-            modCount++;
-            expectedModCount++;
+            // TODO: Implement
+            throw new UnsupportedOperationException();
         }
     }
 }
