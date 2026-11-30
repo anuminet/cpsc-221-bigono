@@ -468,8 +468,7 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public int nextIndex() {
-            // TODO: Implement
-            throw new UnsupportedOperationException();
+            return nextIndex;
         }
 
         @Override
