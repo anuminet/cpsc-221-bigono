@@ -1,4 +1,3 @@
-
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -259,6 +258,7 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
         }
         //Goes through list until we get to the index
         sifter.setElement(element);
+        modCount++;
         //sets the element
     }
 
@@ -338,25 +338,27 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
     public String toString() {
 
         // Create empty string to store elements
-        String result = "";
+        String result = "[";
 
         // Helper node to traverse list
         BidirectionalNode<E> sifter = head;
 
-        // Traverse the list and link/attach each element
+        // Traverse the list and append each element to the string
         while (sifter != null) {
             result += sifter.getElement();
+            if (sifter.getNext() != null) {
+                result += ",";
+            }
             sifter = sifter.getNext();
         }
-        return result;
+        return result + "]";
     }
 
     /*=====ITERATOR METHODS=====*/
 
     @Override
     public Iterator<E> iterator() {
-        // TODO: Implement
-        throw new UnsupportedOperationException();
+        return listIterator();
     }
 
     @Override
@@ -405,6 +407,9 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public boolean hasNext() {
+            if (expectedModCount != modCount) {
+                throw new ConcurrentModificationException();
+            }
             return nextNode != null;
         }
 
@@ -434,6 +439,9 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public boolean hasPrevious() {
+            if (expectedModCount != modCount) {
+                throw new ConcurrentModificationException();
+            }
             return nextIndex > 0;
         }
 
@@ -468,13 +476,18 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
 
         @Override
         public int nextIndex() {
+            if (expectedModCount != modCount) {
+                throw new ConcurrentModificationException();
+            }
             return nextIndex;
         }
 
         @Override
         public int previousIndex() {
-            // TODO: Implement
-            throw new UnsupportedOperationException();
+            if (expectedModCount != modCount) {
+                throw new ConcurrentModificationException();
+            }
+            return nextIndex - 1;
         }
 
         /*=====ITERATOR MODIFICATION METHODS=====*/
@@ -528,6 +541,8 @@ public class IUDoubleLinkedList<E> implements IndexedUnsortedList<E> {
             }
 
         lastReturned.setElement(element);
+            modCount++;
+            expectedModCount++;
         }
 
         @Override
