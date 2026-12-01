@@ -63,7 +63,36 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		// TODO: Implement recursive quicksort algorithm 
+		if(list.size() <= 1 ) return;
+				//BaseCase
+		E comparingElement = list.first();
+		WrappedDLL<E> larger = new WrappedDLL<E>();
+		WrappedDLL<E> smaller = new WrappedDLL<E>();
+				//make my elements for organization and future use
+		
+		while(list.size() > 1){
+			if(list.last().compareTo(comparingElement) < 0){
+				smaller.add(list.removeLast());
+			}else{
+			larger.add(list.removeLast());
+			}
+		}
+				//Should sort list into smaller buckets.
+
+		quicksort(smaller);
+		quicksort(larger);
+				//Recursion until list size is correct
+
+		while(!smaller.isEmpty()){
+			list.addToFront(smaller.removeLast());
+		}
+		while(!larger.isEmpty()){
+			list.addToRear(larger.removeFirst());
+		}
+				//loops through our lists putting everything in hopefully the correct order
+		
+
+		
 	}
 		
 	/**
