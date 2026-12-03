@@ -109,7 +109,30 @@ public class Sort {
 	 *            The Comparator used
 	 */
 	private static <E> void quicksort(IndexedUnsortedList<E> list, Comparator<E> c) {
-		// TODO: Implement recursive quicksort algorithm using Comparator
+		// BaseCase
+		if(list.size() <= 1 ) return;
+
+		E comparingElement = list.first();
+		WrappedDLL<E> larger = new WrappedDLL<E>();
+		WrappedDLL<E> smaller = new WrappedDLL<E>();
+		
+		while(list.size() > 1){
+			if (c.compare(list.last(), comparingElement) < 0){
+				smaller.add(list.removeLast());
+			} else {
+				larger.add(list.removeLast());
+			}
+		}
+
+		quicksort(smaller, c);
+		quicksort(larger, c);
+
+		while(!smaller.isEmpty()){
+			list.addToFront(smaller.removeLast());
+		}
+		while(!larger.isEmpty()){
+			list.addToRear(larger.removeFirst());
+		}
 
 	}
 	
