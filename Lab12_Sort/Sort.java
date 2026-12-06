@@ -71,10 +71,15 @@ public class Sort {
 				//make my elements for organization and future use
 		
 		while(list.size() > 1){
-			if(list.last().compareTo(comparingElement) < 0){
-				smaller.add(list.removeLast());
+
+			// Remove and store last element to avoid accessing it twice
+			E currentElement = list.removeLast();
+
+			// Compare the stored element against the pivot.
+			if(currentElement.compareTo(comparingElement) < 0){
+				smaller.add(currentElement);
 			}else{
-			larger.add(list.removeLast());
+			larger.add(currentElement);
 			}
 		}
 				//Should sort list into smaller buckets.
@@ -113,14 +118,20 @@ public class Sort {
 		if(list.size() <= 1 ) return;
 
 		E comparingElement = list.first();
+
 		WrappedDLL<E> larger = new WrappedDLL<E>();
 		WrappedDLL<E> smaller = new WrappedDLL<E>();
 		
 		while(list.size() > 1){
-			if (c.compare(list.last(), comparingElement) < 0){
-				smaller.add(list.removeLast());
+
+			// Remove and store last element to avoid accessing it twice
+			E currentElement = list.removeLast();
+
+			// Compare the stored element against the pivot using the Comparator.
+			if (c.compare(currentElement, comparingElement) < 0){
+				smaller.add(currentElement);
 			} else {
-				larger.add(list.removeLast());
+				larger.add(currentElement);
 			}
 		}
 
